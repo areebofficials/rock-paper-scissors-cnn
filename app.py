@@ -298,4 +298,37 @@ with right_col:
                 st.session_state.round_result = (user_move, ai_move, outcome, probs)
                 st.rerun()
 
-    if st.session_state.round_result is not None:
+       if st.session_state.round_result is not None:
+        user_move, ai_move, outcome, probs = st.session_state.round_result
+        
+        st.markdown("---")
+        res_col1, res_col2, res_col3 = st.columns(3)
+        
+        emojis = {"Rock": "✊", "Paper": "✋", "Scissors": "✌️"}
+        
+        with res_col1:
+            st.markdown(f"<h3 style='text-align: center;'>Aapka Move</h3>", unsafe_allow_html=True)
+            st.markdown(f"<h1 style='text-align: center; font-size: 60px;'>{emojis.get(user_move, '')}</h1>", unsafe_allow_html=True)
+            st.markdown(f"<p style='text-align: center; font-weight: bold;'>{user_move}</p>", unsafe_allow_html=True)
+            
+        with res_col2:
+            st.markdown("<h3 style='text-align: center;'>Result</h3>", unsafe_allow_html=True)
+            if outcome == "Win":
+                st.success("🎉 Aap Jeet Gaye!")
+                st.balloons()
+            elif outcome == "Lose":
+                st.error("🤖 AI Jeet Gaya!")
+            else:
+                st.info("🤝 Match Draw!")
+                
+        with res_col3:
+            st.markdown(f"<h3 style='text-align: center;'>AI Ka Move</h3>", unsafe_allow_html=True)
+            st.markdown(f"<h1 style='text-align: center; font-size: 60px;'>{emojis.get(ai_move, '')}</h1>", unsafe_allow_html=True)
+            st.markdown(f"<p style='text-align: center; font-weight: bold;'>{ai_move}</p>", unsafe_allow_html=True)
+
+        # Model Confidence Bar
+        st.markdown("### 📊 Model Confidence")
+        classes = ["Paper", "Rock", "Scissors"]
+        for i, label in enumerate(classes):
+            st.progress(float(probs[i]), text=f"{label}: {probs[i]*100:.1f}%")
+
